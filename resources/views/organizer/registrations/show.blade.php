@@ -8,7 +8,7 @@
         </div>
     </x-slot>
 
-    <div class="py-12 max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="py-6 sm:py-12 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         {{-- Who registered --}}
         <div class="bg-white rounded shadow p-6">

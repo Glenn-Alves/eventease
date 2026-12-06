@@ -12,7 +12,7 @@
         .popup-card { animation: popup-in .15s ease-out; }
     </style>
 
-    <div class="py-12 max-w-6xl mx-auto sm:px-6 lg:px-8" x-data="checkIn">
+    <div class="py-6 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" x-data="checkIn">
         <div class="grid gap-6 lg:grid-cols-2">
 
             {{-- Scanner --}}

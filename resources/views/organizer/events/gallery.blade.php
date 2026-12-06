@@ -16,7 +16,7 @@
         <option value="Photos">
     </datalist>
 
-    <div class="py-12 max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="py-6 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         <x-flash class="mb-4" />
 

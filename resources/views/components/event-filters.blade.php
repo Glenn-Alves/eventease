@@ -39,30 +39,32 @@
             <input type="hidden" name="type" value="{{ $type }}">
         @endif
 
-        {{-- The bar: always visible --}}
+       {{-- The bar: always visible --}}
         <div class="flex flex-wrap items-center gap-3">
-            <div class="relative min-w-[14rem] flex-1">
+            <div class="relative w-full sm:w-auto sm:min-w-[14rem] sm:flex-1">
                 <label for="q" class="sr-only">Search by event name or place</label>
                 <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-600" />
                 <input id="q" name="q" type="search" value="{{ $filters['q'] }}"
-                       placeholder="Search by event name or place, for example: night run, Cebu"
-                       class="w-full rounded-md border-gray-400 ps-10 text-sm shadow-sm">
+                    placeholder="Search by event name or place"
+                    class="w-full rounded-md border-gray-400 ps-10 text-sm shadow-sm">
             </div>
 
-            <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open.toString()"
-                    aria-controls="filter-panel"
-                    class="tap inline-flex items-center gap-2 rounded-md border border-slate-900 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50">
-                Filters
-                @if ($panelCount > 0)
-                    <span class="rounded-full bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white">
-                        {{ $panelCount }}<span class="sr-only"> filters on</span>
-                    </span>
-                @endif
-                <x-icon name="chevron" class="h-4 w-4 transition-transform duration-300"
-                        x-bind:class="open ? 'rotate-180' : ''" />
-            </button>
+            <div class="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto [&>*]:w-full [&>*]:justify-center sm:[&>*]:w-auto">
+                <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open.toString()"
+                        aria-controls="filter-panel"
+                        class="tap inline-flex items-center gap-2 rounded-md border border-slate-900 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50">
+                    Filters
+                    @if ($panelCount > 0)
+                        <span class="rounded-full bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white">
+                            {{ $panelCount }}<span class="sr-only"> filters on</span>
+                        </span>
+                    @endif
+                    <x-icon name="chevron" class="h-4 w-4 transition-transform duration-300"
+                            x-bind:class="open ? 'rotate-180' : ''" />
+                </button>
 
-            <x-action type="submit" icon="search" variant="primary">Search</x-action>
+                <x-action type="submit" icon="search" variant="primary">Search</x-action>
+            </div>
         </div>
 
         {{-- The panel: slides down when the search box is clicked --}}

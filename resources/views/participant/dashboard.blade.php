@@ -1,51 +1,38 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap justify-between items-center gap-3">
-            <h2 class="font-semibold text-xl text-gray-800">Participant Dashboard</h2>
-
-            <a href="{{ route('participant.registrations.index') }}"
-               class="px-4 py-2 border border-gray-800 text-sm rounded-md">
-                My Registrations
-            </a>
+        <div class="flex items-center justify-between gap-3">
+            <h2 class="text-lg font-semibold text-gray-800 sm:text-xl">Participant Dashboard</h2>
+            <x-action :href="route('participant.registrations.index')" icon="ticket">My tickets</x-action>
         </div>
     </x-slot>
 
-    <div class="py-12 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="mx-auto max-w-7xl space-y-4 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-12 lg:px-8">
 
-        <p class="text-gray-600">
-            Welcome, {{ auth()->user()->name }}. Find an event and register.
-        </p>
+        <p class="hidden text-gray-700 sm:block">Welcome, {{ auth()->user()->name }}. Find an event and register.</p>
 
-        {{-- Quick numbers --}}
-        <div class="grid gap-4 sm:grid-cols-2">
-
-            <div class="bg-white p-5 rounded shadow">
-                <p class="text-sm text-gray-500">My registrations</p>
-                <p class="text-3xl font-bold">{{ $myCount }}</p>
+       {{-- Quick numbers --}}
+        <div class="grid grid-cols-[auto_1fr] gap-3 sm:grid-cols-2 sm:gap-4">
+            <div class="rounded bg-white p-4 shadow sm:p-5">
+                <p class="text-xs text-gray-700 sm:text-sm">My tickets</p>
+                <p class="text-2xl font-bold sm:text-3xl">{{ $myCount }}</p>
             </div>
 
-            <div class="bg-white p-5 rounded shadow">
-                <p class="text-sm text-gray-500">My next event</p>
+            <div class="min-w-0 rounded bg-white p-4 shadow sm:p-5">
+                <p class="text-xs text-gray-700 sm:text-sm">My next event</p>
 
                 @if ($nextRegistered)
-                    <p class="font-semibold mt-1">
-                        {{ $nextRegistered->event->title }}
-                    </p>
-
-                    <p class="text-sm text-gray-600">
+                    <p class="mt-1 line-clamp-2 font-semibold">{{ $nextRegistered->event->title }}</p>
+                    <p class="text-sm text-gray-700">
                         {{ $nextRegistered->event->event_date->format('M d, Y') }} at
                         {{ \Carbon\Carbon::parse($nextRegistered->event->event_time)->format('h:i A') }}
                     </p>
                 @else
-                    <p class="text-sm text-gray-500 mt-1">
-                        You have no upcoming registered events.
-                    </p>
+                    <p class="mt-1 text-sm text-gray-700">No upcoming event yet.</p>
                 @endif
             </div>
-
         </div>
-
+        
         {{-- Menu and events --}}
         <div class="flex flex-col md:flex-row gap-6">
 

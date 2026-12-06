@@ -32,7 +32,7 @@
         </div>
     </x-slot>
 
-    <div class="py-12 max-w-4xl mx-auto sm:px-6 lg:px-8">
+    <div class="py-6 sm:py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
        <x-flash class="mb-4" />
 

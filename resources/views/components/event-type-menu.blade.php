@@ -1,4 +1,3 @@
-
 @props(['routeName', 'type' => null, 'counts'])
 
 @php
@@ -9,9 +8,11 @@
 @endphp
 
 <aside class="md:w-56 shrink-0">
-    <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Menu</p>
+    <p class="hidden md:block px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+        Menu
+    </p>
 
-    <nav class="bg-white rounded shadow p-2 flex md:flex-col gap-1 overflow-x-auto">
+    <nav class="bg-white rounded shadow p-2 flex md:flex-col gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         @foreach ($items as $value => $label)
             @php
                 $active = ($type ?? '') === (string) $value;

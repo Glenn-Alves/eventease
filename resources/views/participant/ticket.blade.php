@@ -18,7 +18,7 @@
         }
     </style>
 
-    <div class="py-12 max-w-md mx-auto sm:px-6 lg:px-8">
+    <div class="py-6 sm:py-12 max-w-md mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Stepper and flash messages --}}
         @if (session('status'))
