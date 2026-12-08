@@ -19,13 +19,15 @@
 
 /* People who ask their device for less motion get no animation */
 @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
+    *,
+    ::before,
+    ::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-
+}
 
 /* Skeleton loading placeholders */
 .skeleton {
@@ -35,14 +37,86 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .skeleton {
-        background-image: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+        background-image: linear-gradient(
+            90deg,
+            #e5e7eb 0%,
+            #f3f4f6 50%,
+            #e5e7eb 100%
+        );
         background-size: 200% 100%;
         animation: skeleton-shimmer 1.4s ease-in-out infinite;
     }
 }
 
 @keyframes skeleton-shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
 }
+
+/* Live slot numbers */
+.live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+.live-dot__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #16a34a;
+}
+
+.live-dot.is-offline {
+    color: #4b5563;
+}
+
+.live-dot.is-offline .live-dot__dot {
+    background: #9ca3af;
+}
+
+.live-flash {
+    border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .live-dot:not(.is-offline) .live-dot__dot {
+        animation: live-pulse 1.8s ease-out infinite;
+    }
+
+    .live-flash {
+        animation: live-flash 1.4s ease-out;
+    }
+}
+
+@keyframes live-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, .55);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(22, 163, 74, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}
+
+@keyframes live-flash {
+    0% {
+        background-color: #fde68a;
+    }
+
+    100% {
+        background-color: transparent;
+    }
 }

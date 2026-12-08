@@ -3,6 +3,7 @@ import sort from '@alpinejs/sort';
 import '@fontsource/figtree/latin-400.css';
 import '@fontsource/figtree/latin-500.css';
 import '@fontsource/figtree/latin-600.css';
+import { startLiveSlots } from './live-slots';
 
 window.Alpine = Alpine;
 
@@ -30,3 +31,5 @@ document.addEventListener('submit', (event) => {
         startLoading();
     }
 });
+
+document.addEventListener('DOMContentLoaded', startLiveSlots);

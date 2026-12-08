@@ -78,21 +78,32 @@
                         Uses an external form
                     </p>
                 @else
-                    <div class="flex justify-between text-xs text-gray-700">
-                        <span>{{ $taken }} of {{ $event->total_slots }} registered</span>
-                        <span>{{ $percent }}%</span>
-                    </div>
+                    
+                <div class="flex justify-between text-xs text-gray-700">
+                    <span>
+                        <span data-live-event="{{ $event->id }}" data-live-text="taken">{{ $taken }}</span>
+                        of {{ $event->total_slots }} registered
+                    </span>
+                    <span>
+                        <span data-live-event="{{ $event->id }}" data-live-text="percent">{{ $percent }}</span>%
+                    </span>
+                </div>
 
-                    <div class="mt-1 h-2 rounded bg-gray-200"
-                         role="progressbar"
-                         aria-label="Registered participants"
-                         aria-valuenow="{{ $percent }}"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-                        <div class="h-2 rounded bg-slate-900"
-                             style="width: {{ $percent }}%">
-                        </div>
+                <div class="mt-1 h-2 rounded bg-gray-200"
+                    role="progressbar"
+                    aria-label="Registered participants"
+                    aria-valuenow="{{ $percent }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    data-live-event="{{ $event->id }}"
+                    data-live-progress>
+                    <div class="h-2 rounded bg-slate-900 transition-[width] duration-500"
+                        style="width: {{ $percent }}%"
+                        data-live-event="{{ $event->id }}"
+                        data-live-bar>
                     </div>
+                </div>
+
                 @endif
             </div>
         @elseif ($event->registration_deadline && $event->isRegistrationOpen())

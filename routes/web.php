@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\SlotController;
 use App\Http\Controllers\Organizer\DashboardController;
 use App\Http\Controllers\Organizer\RegistrationController;
 use App\Http\Controllers\Organizer\EventController;
@@ -19,7 +20,13 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\RequestController as AdminRequestController;
 
 Route::get('/', [PublicEventController::class, 'index'])->name('home');
+
 Route::get('/events/{event}', [PublicEventController::class, 'show'])->name('events.show');
+
+// Slots route
+Route::get('/slots', [SlotController::class, 'index'])
+    ->middleware('throttle:600,1')
+    ->name('slots');
 
 // Legal pages (public access)
 Route::view('/terms', 'legal.terms')->name('terms');
@@ -44,6 +51,10 @@ Route::middleware(['auth', 'role:organizer'])
         // Organizer dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/dashboard/live', [DashboardController::class, 'live'])
+    ->middleware('throttle:300,1')
+    ->name('dashboard.live');
 
         Route::resource('events', EventController::class);
 

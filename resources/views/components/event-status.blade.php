@@ -1,19 +1,27 @@
 @props(['event'])
 
 @php
-    $taken = $event->registrations_count ?? 0;
-    $left = $event->total_slots - $taken;
-    $external = $event->registration_mode === 'external';
+    $info = \App\Support\SlotInfo::event($event, $event->registrations_count ?? 0);
+    $state = $info['state'];
+    $id = $event->id;
 @endphp
 
-@if (! $event->isRegistrationOpen())
+<span data-live-event="{{ $id }}" data-live-state="closed" @if ($state !== 'closed') hidden @endif>
     <x-badge tone="red" icon="lock">Registration closed</x-badge>
-@elseif (! $external && $left <= 0)
+</span>
+
+<span data-live-event="{{ $id }}" data-live-state="full" @if ($state !== 'full') hidden @endif>
     <x-badge tone="red" icon="warning">Full</x-badge>
-@elseif ($external)
+</span>
+
+<span data-live-event="{{ $id }}" data-live-state="external" @if ($state !== 'external') hidden @endif>
     <x-badge tone="blue" icon="external">Own form</x-badge>
-@elseif ($left <= max(3, (int) ceil($event->total_slots * 0.1)))
-    <x-badge tone="amber" icon="warning">Only {{ $left }} left</x-badge>
-@else
-    <x-badge tone="green" icon="check">{{ $left }} slots left</x-badge>
-@endif
+</span>
+
+<span data-live-event="{{ $id }}" data-live-state="low" @if ($state !== 'low') hidden @endif>
+    <x-badge tone="amber" icon="warning">Only <span data-live-event="{{ $id }}" data-live-text="left">{{ $info['left'] }}</span> left</x-badge>
+</span>
+
+<span data-live-event="{{ $id }}" data-live-state="open" @if ($state !== 'open') hidden @endif>
+    <x-badge tone="green" icon="check"><span data-live-event="{{ $id }}" data-live-text="left">{{ $info['left'] }}</span> slots left</x-badge>
+</span>
