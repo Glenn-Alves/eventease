@@ -80,31 +80,60 @@ Route::middleware(['auth', 'role:organizer'])
         Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
     });
 
+
 // Admin routes
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
 
-        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        // Admin dashboard - all admins
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->name('dashboard');
 
-        Route::get('/events', [AdminEventController::class, 'index'])->name('events.index');
-        Route::delete('/events/{event}', [AdminEventController::class, 'destroy'])->name('events.destroy');
+        // Events - all admins
+        Route::get('/events', [AdminEventController::class, 'index'])
+            ->name('events.index');
 
-        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
-        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+        Route::delete('/events/{event}', [AdminEventController::class, 'destroy'])
+            ->name('events.destroy');
 
-        // Only the owner admin can open these
+        // Users - all admins
+        Route::get('/users', [AdminUserController::class, 'index'])
+            ->name('users.index');
+
+        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])
+            ->name('users.destroy');
+
+        // Requests - ALL ADMINS CAN ACCESS
+        Route::get('/requests', [AdminRequestController::class, 'index'])
+            ->name('requests.index');
+
+        Route::post('/requests/accounts/{user}/approve', [AdminRequestController::class, 'approveAccount'])
+            ->name('requests.accounts.approve');
+
+        Route::post('/requests/accounts/{user}/decline', [AdminRequestController::class, 'declineAccount'])
+            ->name('requests.accounts.decline');
+
+        Route::post('/requests/events/{event}/approve', [AdminRequestController::class, 'approveEvent'])
+            ->name('requests.events.approve');
+
+        Route::post('/requests/events/{event}/decline', [AdminRequestController::class, 'declineEvent'])
+            ->name('requests.events.decline');
+
+        // ONLY OWNER ADMIN CAN MANAGE ADMIN ACCOUNTS
         Route::middleware('can:manage-admins')->group(function () {
-            Route::get('/admins', [AdminAccountController::class, 'index'])->name('admins.index');
-            Route::post('/admins', [AdminAccountController::class, 'store'])->name('admins.store');
-            Route::delete('/admins/{user}', [AdminAccountController::class, 'destroy'])->name('admins.destroy');
 
-            Route::get('/requests', [AdminRequestController::class, 'index'])->name('requests.index');
-            Route::post('/requests/accounts/{user}/approve', [AdminRequestController::class, 'approveAccount'])->name('requests.accounts.approve');
-            Route::post('/requests/accounts/{user}/decline', [AdminRequestController::class, 'declineAccount'])->name('requests.accounts.decline');
-            Route::post('/requests/events/{event}/approve', [AdminRequestController::class, 'approveEvent'])->name('requests.events.approve');
-            Route::post('/requests/events/{event}/decline', [AdminRequestController::class, 'declineEvent'])->name('requests.events.decline');
+            Route::get('/admins', [AdminAccountController::class, 'index'])
+                ->name('admins.index');
+
+            Route::post('/admins', [AdminAccountController::class, 'store'])
+                ->name('admins.store');
+
+            Route::delete('/admins/{user}', [AdminAccountController::class, 'destroy'])
+                ->name('admins.destroy');
+
         });
     });
+
 
 // Participant routes
 Route::middleware(['auth', 'role:participant'])

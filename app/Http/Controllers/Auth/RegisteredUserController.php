@@ -23,7 +23,14 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => [
+                'required',
+                'string',
+                'lowercase',
+                'email',
+                'max:255',
+                'unique:' . User::class,
+            ],
             'role' => ['required', 'in:organizer,participant'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
@@ -35,15 +42,23 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // Organizer accounts wait for an admin to approve them
+        // New organizer accounts must wait for admin approval.
         if ($user->role === 'organizer') {
-            $user->forceFill(['account_status' => 'pending'])->save();
+            $user->forceFill([
+                'account_status' => 'pending',
+            ])->save();
         }
 
         event(new Registered($user));
 
         Auth::login($user);
 
-       return redirect()->intended(route('dashboard', absolute: false));
+        // Redirect organizers to their pending approval page.
+        if ($user->role === 'organizer') {
+            return redirect()->route('organizer.pending');
+        }
+
+        // Participants continue to the normal dashboard.
+        return redirect()->route('dashboard');
     }
 }
